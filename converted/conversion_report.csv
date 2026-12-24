@@ -1,0 +1,13 @@
+source_file,recording_id,activity,participant,session,output,status,platform,standardised,device,seconds,rates_hz,messages
+dws_T00P1_S1.zip,dws_T00P1_S1,dws,T00P1,S1,converted/dws_S1/sub_T00P1.csv,ok,android,False,SM-S938B,32.8,"{'accelerometer': 48.3, 'gravity': 48.3, 'gyroscope': 48.3, 'orientation': 48.3}",cropped to 4-42.8 s
+dws_T00P1_S2.zip,dws_T00P1_S2,dws,T00P1,S2,converted/dws_S2/sub_T00P1.csv,ok,android,False,SM-S938B,31.3,"{'accelerometer': 48.3, 'gravity': 48.3, 'gyroscope': 48.3, 'orientation': 48.3}",cropped to 4.5-41.8 s
+jog_T00P1_S1.zip,jog_T00P1_S1,jog,T00P1,S1,converted/jog_S1/sub_T00P1.csv,ok,android,False,SM-S938B,39.0,"{'accelerometer': 48.3, 'gravity': 48.3, 'gyroscope': 48.3, 'orientation': 48.3}",cropped to 5-50 s
+jog_T00P1_S2.zip,jog_T00P1_S2,jog,T00P1,S2,converted/jog_S2/sub_T00P1.csv,ok,android,False,SM-S938B,49.0,"{'accelerometer': 48.3, 'gravity': 48.3, 'gyroscope': 48.3, 'orientation': 48.3}",cropped to 5-60 s
+sit_T00P1_S1.zip,sit_T00P1_S1,sit,T00P1,S1,converted/sit_S1/sub_T00P1.csv,ok,android,False,SM-S938B,57.0,"{'accelerometer': 48.3, 'gravity': 48.3, 'gyroscope': 48.3, 'orientation': 48.3}",cropped to 10.5-73.5 s | placement check skipped (seated start)
+sit_T00P1_S2.zip,sit_T00P1_S2,sit,T00P1,S2,converted/sit_S2/sub_T00P1.csv,ok,android,False,SM-S938B,44.5,"{'accelerometer': 48.3, 'gravity': 48.3, 'gyroscope': 48.3, 'orientation': 48.3}",cropped to 5.5-56 s | placement check skipped (seated start)
+std_T00P1_S1.zip,std_T00P1_S1,std,T00P1,S1,converted/std_S1/sub_T00P1.csv,ok,android,False,SM-S938B,51.0,"{'accelerometer': 48.3, 'gravity': 48.3, 'gyroscope': 48.3, 'orientation': 48.3}",cropped to 2-59 s
+std_T00P1_S2.zip,std_T00P1_S2,std,T00P1,S2,converted/std_S2/sub_T00P1.csv,ok,android,False,SM-S938B,51.0,"{'accelerometer': 48.3, 'gravity': 48.3, 'gyroscope': 48.3, 'orientation': 48.3}",cropped to 2-59 s
+ups_T00P1_S1.zip,ups_T00P1_S1,ups,T00P1,S1,converted/ups_S1/sub_T00P1.csv,ok,android,False,SM-S938B,33.3,"{'accelerometer': 48.3, 'gravity': 48.3, 'gyroscope': 48.3, 'orientation': 48.3}",cropped to 4.5-43.8 s
+ups_T00P1_S2.zip,ups_T00P1_S2,ups,T00P1,S2,converted/ups_S2/sub_T00P1.csv,ok,android,False,SM-S938B,31.8,"{'accelerometer': 48.3, 'gravity': 48.3, 'gyroscope': 48.3, 'orientation': 48.3}",cropped to 4.2-42 s
+wlk_T00P1_S1.zip,wlk_T00P1_S1,wlk,T00P1,S1,converted/wlk_S1/sub_T00P1.csv,ok,android,False,SM-S938B,33.5,"{'accelerometer': 48.3, 'gravity': 48.3, 'gyroscope': 48.3, 'orientation': 48.3}",cropped to 7-46.5 s
+wlk_T00P1_S2.zip,wlk_T00P1_S2,wlk,T00P1,S2,converted/wlk_S2/sub_T00P1.csv,ok,android,False,SM-S938B,48.0,"{'accelerometer': 48.3, 'gravity': 48.3, 'gyroscope': 48.3, 'orientation': 48.3}",cropped to 5.5-59.5 s

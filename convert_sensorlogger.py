@@ -58,6 +58,8 @@ def open_tables(path: Path) -> dict:
                      if n.lower().endswith((".csv", ".json")) and "__macosx" not in n.lower()]
     tables = {}
     for name, raw in files:
+        if not raw.strip():                                  # empty file, e.g. Annotation.csv with no notes
+            continue
         if name.lower().endswith(".json"):
             df = pd.DataFrame(json.loads(raw))
             if "sensor" in df.columns:                       # one file with every sensor (Sensor Logger JSON export)
@@ -124,7 +126,7 @@ def to_grid(t, v, grid, angles=False):
     return (out + np.pi) % (2 * np.pi) - np.pi if angles else out
 
 
-def convert(path, platform=None, standardised=None, trim_s=TRIM_S, label=None):
+def convert(path, platform=None, standardised=None, trim_s=TRIM_S, label=None, crop=None):
     """Return (DataFrame in MotionSense format, info dict). Raises Rejected."""
     tables = open_tables(Path(path))
     meta = read_metadata(tables)
@@ -149,6 +151,9 @@ def convert(path, platform=None, standardised=None, trim_s=TRIM_S, label=None):
 
     streams = {"accelerometer": ta, "gravity": tg, "gyroscope": tr, "orientation": to}
     start, end = max(t[0] for t in streams.values()), min(t[-1] for t in streams.values())
+    if crop is not None:                                      # keep only crop = (start_s, end_s) of the recording
+        start, end = max(start, start + crop[0]), min(end, start + crop[1])
+        infos.append(f"cropped to {crop[0]:g}-{crop[1]:g} s")
     t0, t1 = start + trim_s, end - trim_s
     if t1 - t0 < MIN_SECONDS:
         raise Rejected(f"only {max(t1 - t0, 0):.1f} s left after trimming (minimum {MIN_SECONDS:.0f} s)")
@@ -199,7 +204,12 @@ def main(argv=None):
     ap.add_argument("--platform", choices=["ios", "android"], help="only if the export has no metadata")
     ap.add_argument("--standardised", choices=["yes", "no"], help="only if the export has no metadata")
     ap.add_argument("--overwrite", action="store_true", help="replace existing converted files")
+    ap.add_argument("--crops", type=Path, help="CSV with recording_id,start_s,end_s: cuts off pocket handling")
     a = ap.parse_args(argv)
+    crops = {}
+    if a.crops:
+        c = pd.read_csv(a.crops)
+        crops = {str(i).strip(): (float(s), float(e)) for i, s, e in zip(c.recording_id, c.start_s, c.end_s)}
     std = None if a.standardised is None else a.standardised == "yes"
 
     a.out.mkdir(parents=True, exist_ok=True)
@@ -221,7 +231,7 @@ def main(argv=None):
                     raise Rejected("another input in this run has the same activity, participant and session")
                 if dest.exists() and not a.overwrite:
                     raise Rejected(f"{dest} already exists (use --overwrite to replace it)")
-                df, info = convert(p, a.platform, std, label=label)
+                df, info = convert(p, a.platform, std, label=label, crop=crops.get(stem))
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 df.to_csv(dest)
                 used.add(dest)
