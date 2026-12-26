@@ -2,7 +2,10 @@
 
 ![Six activities recorded with a phone](dataset-cover.png)
 
-Six activities from **MotionSense**: `wlk` walking, `jog` jogging, `ups` upstairs, `dws` downstairs, `sit` sitting, `std` standing.
+Recognises six activities from phone motion sensors: `wlk` walking, `jog` jogging, `ups` upstairs, `dws` downstairs, `sit` sitting, `std` standing.
+
+- **Phase 1:** a model trained on MotionSense (24 people, one phone).
+- **Phase 2:** [cross-device models](#cross-device-models) trained on 49 people and 3 phones, tested on our own team's phones and then adapted to them.
 
 - Dataset: [MotionSense on Kaggle](https://www.kaggle.com/datasets/malekzadeh/motionsense-dataset) · [original repository](https://github.com/mmalekzadeh/motion-sense)
 - Recording app: Sensor Logger for [iPhone](https://apps.apple.com/app/id1531582925) · [Android](https://play.google.com/store/apps/details?id=com.kelvin.sensorapp)
@@ -37,6 +40,26 @@ Six activities from **MotionSense**: `wlk` walking, `jog` jogging, `ups` upstair
 | Training dataset (public people only) | [Kaggle: har-balanced-cross-device](https://www.kaggle.com/datasets/mohamedhashadd/har-balanced-cross-device) |
 | All team recordings and the frozen Phase 1 model (CC BY 4.0) | [Kaggle: har-phase2-staging](https://www.kaggle.com/datasets/mohossameldeen/har-phase2-staging) |
 | MotionSense | [Kaggle: motionsense-dataset](https://www.kaggle.com/datasets/malekzadeh/motionsense-dataset) |
+
+## Cross-device models
+Trained on **49 people and 3 phones** instead of 24 people and one phone, to handle people and phones they have not seen. On average they score higher (table below).
+Each phone and activity has the same number of windows (11,340 in total), the same number as the MotionSense-only set they are compared with.
+
+| Phones | People | Source |
+|---|---|---|
+| iPhone 6s | 24 | MotionSense |
+| Galaxy S2 | 10 | Shoaib |
+| Galaxy S4 | 15 | RealWorld |
+
+| Macro-F1 (Extra Trees) | Trained on MotionSense only | Trained on cross-device data |
+|---|---|---|
+| New people from the public datasets (5 folds by person) | 0.886 | **0.918** |
+| Our four team members, five phones | 0.720 | **0.769** |
+
+Both columns use the same signal processing (`harmonise.py`). A person is never in both training and test.
+
+The files are `phase2_cross_device`, and two versions that also learned from our team: `phase2_adapted_all_team` and `phase2_adapted_all_team_svm`.
+They are in `artifacts/` and on [Hugging Face](https://huggingface.co/ml-motionsense/ml-motionsense-har). All scores are in the next section.
 
 ## Phase 2 models and Kaggle
 Sections 7 and 8 of the notebook run on Kaggle, so the data does not have to be downloaded.
