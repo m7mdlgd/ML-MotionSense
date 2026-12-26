@@ -1,5 +1,7 @@
 # ML-Based Human Activity Recognition
 
+![Six activities recorded with a phone](dataset-cover.png)
+
 Six activities from **MotionSense**: `wlk` walking, `jog` jogging, `ups` upstairs, `dws` downstairs, `sit` sitting, `std` standing.
 
 - Dataset: [MotionSense on Kaggle](https://www.kaggle.com/datasets/malekzadeh/motionsense-dataset) · [original repository](https://github.com/mmalekzadeh/motion-sense)
@@ -23,6 +25,19 @@ Six activities from **MotionSense**: `wlk` walking, `jog` jogging, `ups` upstair
 | `artifacts/` | Saved models (see Phase 2 below) |
 | `RECORDING_GUIDE.md` | How to record your data |
 
+## Links
+| What | Where |
+|---|---|
+| Saved models | [Hugging Face: mohossameldeen/ml-motionsense-har](https://huggingface.co/mohossameldeen/ml-motionsense-har) |
+| Phase 2 notebook (main) | [Kaggle: har-phase2-cross-device](https://www.kaggle.com/code/mohossameldeen/har-phase2-cross-device) |
+| The same experiment as a script | [Kaggle: har-phase2-repo-run](https://www.kaggle.com/code/mohossameldeen/har-phase2-repo-run) |
+| Check of the added session 2 files | [Kaggle: har-phase2-check](https://www.kaggle.com/code/mohossameldeen/har-phase2-check) |
+| Dataset exploration | [Kaggle: har-phase2-probe](https://www.kaggle.com/code/mohossameldeen/har-phase2-probe) |
+| How Team 4 was added to the dataset | [Kaggle: har-phase2-merge](https://www.kaggle.com/code/mohossameldeen/har-phase2-merge) and [har-phase2-merge2](https://www.kaggle.com/code/mohossameldeen/har-phase2-merge2) (they stop with an error on purpose if the data is already there) |
+| Training dataset | [Kaggle: har-balanced-cross-device](https://www.kaggle.com/datasets/mohamedhashadd/har-balanced-cross-device) |
+| Team recordings and frozen Phase 1 model (CC BY 4.0) | [Kaggle: har-phase2-staging](https://www.kaggle.com/datasets/mohossameldeen/har-phase2-staging) |
+| MotionSense | [Kaggle: motionsense-dataset](https://www.kaggle.com/datasets/malekzadeh/motionsense-dataset) |
+
 ## Phase 2 models and Kaggle
 Sections 7 and 8 of the notebook run on Kaggle, so the data does not have to be downloaded.
 
@@ -30,9 +45,9 @@ Sections 7 and 8 of the notebook run on Kaggle, so the data does not have to be 
 |---|---|
 | [`mohamedhashadd/har-balanced-cross-device`](https://www.kaggle.com/datasets/mohamedhashadd/har-balanced-cross-device) (version 7) | Cross-device training sets and the windows of all team recordings |
 | [`malekzadeh/motionsense-dataset`](https://www.kaggle.com/datasets/malekzadeh/motionsense-dataset) | MotionSense |
-| `mohamedhashadd/har-phase2-staging` (private) | Frozen Phase 1 model, `har.py`, converted recordings |
+| [`mohossameldeen/har-phase2-staging`](https://www.kaggle.com/datasets/mohossameldeen/har-phase2-staging) | Frozen Phase 1 model, `har.py`, converted recordings |
 
-The executed run is the private Kaggle notebook `mohamedhashadd/har-phase2-repo-run` (about 10 minutes, no GPU). Turn internet on: it installs scikit-learn 1.10.0.
+The executed run is [`mohossameldeen/har-phase2-cross-device`](https://www.kaggle.com/code/mohossameldeen/har-phase2-cross-device) (about 10 minutes, no GPU). Turn internet on: it installs scikit-learn 1.10.0.
 
 | Model in `artifacts/` | Trained on | Macro-F1 on unseen team members |
 |---|---|---|
@@ -42,7 +57,7 @@ The executed run is the private Kaggle notebook `mohamedhashadd/har-phase2-repo-
 | `phase2_adapted_all_team_svm` | the same + our four team members | 0.805 * |
 
 \* Measured with one person left out each time. The saved files include all four, so they cannot be tested on the team again.
-The notebook explains the doubtful and copied recordings in the team data. The same models are in the private Hugging Face repo `mohossameldeen/ml-motionsense-har`.
+The notebook explains the doubtful and copied recordings in the team data. The same models are on [Hugging Face](https://huggingface.co/mohossameldeen/ml-motionsense-har).
 
 ## Steps
 1. **Setup:** `pip install -r requirements.txt`. Put MotionSense's `A_DeviceMotion_data` folder inside `MotionSense/`.
