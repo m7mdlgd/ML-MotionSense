@@ -19,7 +19,30 @@ Six activities from **MotionSense**: `wlk` walking, `jog` jogging, `ups` upstair
 | `starter_notebook.ipynb` | The project, step by step (sections 1–9) |
 | `har.py` | Shared processing and model utilities: labels, loading, windows, features, saving, predictions, measurements |
 | `convert_sensorlogger.py` | Sensor Logger export (zip or JSON) → MotionSense-format CSV |
+| `harmonise.py` | Same processing for every phone. The Phase 2 models need it; `har.py` applies it for them |
+| `artifacts/` | Saved models (see Phase 2 below) |
 | `RECORDING_GUIDE.md` | How to record your data |
+
+## Phase 2 models and Kaggle
+Sections 7 and 8 of the notebook run on Kaggle, so the data does not have to be downloaded.
+
+| Kaggle input to attach | What it is |
+|---|---|
+| [`mohamedhashadd/har-balanced-cross-device`](https://www.kaggle.com/datasets/mohamedhashadd/har-balanced-cross-device) (version 7) | Cross-device training sets and the windows of all team recordings |
+| [`malekzadeh/motionsense-dataset`](https://www.kaggle.com/datasets/malekzadeh/motionsense-dataset) | MotionSense |
+| `mohamedhashadd/har-phase2-staging` (private) | Frozen Phase 1 model, `har.py`, converted recordings |
+
+The executed run is the private Kaggle notebook `mohamedhashadd/har-phase2-repo-run` (about 10 minutes, no GPU). Turn internet on: it installs scikit-learn 1.10.0.
+
+| Model in `artifacts/` | Trained on | Macro-F1 on unseen team members |
+|---|---|---|
+| `phase1_model` | MotionSense | 0.679 |
+| `phase2_cross_device` | 49 people, 3 phones | 0.769 |
+| `phase2_adapted_all_team` | the same + our four team members | 0.789 * |
+| `phase2_adapted_all_team_svm` | the same + our four team members | 0.805 * |
+
+\* Measured with one person left out each time. The saved files include all four, so they cannot be tested on the team again.
+The notebook explains the doubtful and copied recordings in the team data. The same models are in the private Hugging Face repo `mohossameldeen/ml-motionsense-har`.
 
 ## Steps
 1. **Setup:** `pip install -r requirements.txt`. Put MotionSense's `A_DeviceMotion_data` folder inside `MotionSense/`.
@@ -27,9 +50,9 @@ Six activities from **MotionSense**: `wlk` walking, `jog` jogging, `ups` upstair
 3. **Record and convert:** follow `RECORDING_GUIDE.md`, then
    `python convert_sensorlogger.py recordings/* --out converted/` and check `converted/conversion_report.csv`.
 4. **Phase 2 (sections 6–7):** test the frozen model on your recordings first, then adapt. Both models are compared
-   on the same reserved participants.
+   on the same reserved participants. Section 7 runs on Kaggle.
 5. **Submit (section 8):** record model size and time per window, and check the saved model runs from a fresh process:
-   `python har.py artifacts/adapted_model.joblib converted results/check.csv` (add `--proba` for probabilities).
+   `python har.py artifacts/phase2_adapted_all_team_svm.joblib converted results/check.csv` (add `--proba` for probabilities; not available for the SVM).
    Keep your submitted model and results unchanged so you can compare against them later.
 6. **Demo Day (section 9):** bring your working pipeline and be ready to apply the instructions announced during the session.
 

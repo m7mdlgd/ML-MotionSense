@@ -197,6 +197,12 @@ if __name__ == "__main__":
     ap.add_argument("--proba", action="store_true", help="add one probability column per class")
     a = ap.parse_args()
     model = load_model(a.model)
-    W, y, groups, meta = make_windows(load_recordings(a.data_dir, "local"))
+    recs = load_recordings(a.data_dir, "local")
+    if "harmonise.from_50hz" in model.get("notes", ""):     # Phase 2 models were trained on harmonised signals
+        from harmonise import from_50hz
+        for r in recs:
+            r["data"] = from_50hz(r["data"])
+        print("recordings processed with harmonise.from_50hz (this model needs it)")
+    W, y, groups, meta = make_windows(recs)
     export_predictions(a.out_csv, meta, predict(model, W), model, predict(model, W, proba=True) if a.proba else None)
     print(f"{len(W)} windows -> {a.out_csv} (model {model['model_id']})")
