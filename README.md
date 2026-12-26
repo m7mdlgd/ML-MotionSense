@@ -28,14 +28,14 @@ Six activities from **MotionSense**: `wlk` walking, `jog` jogging, `ups` upstair
 ## Links
 | What | Where |
 |---|---|
-| Saved models | [Hugging Face: mohossameldeen/ml-motionsense-har](https://huggingface.co/mohossameldeen/ml-motionsense-har) |
+| Saved models | [Hugging Face: ml-motionsense/ml-motionsense-har](https://huggingface.co/ml-motionsense/ml-motionsense-har) |
 | Phase 2 notebook (main) | [Kaggle: har-phase2-cross-device](https://www.kaggle.com/code/mohossameldeen/har-phase2-cross-device) |
 | The same experiment as a script | [Kaggle: har-phase2-repo-run](https://www.kaggle.com/code/mohossameldeen/har-phase2-repo-run) |
 | Check of the added session 2 files | [Kaggle: har-phase2-check](https://www.kaggle.com/code/mohossameldeen/har-phase2-check) |
 | Dataset exploration | [Kaggle: har-phase2-probe](https://www.kaggle.com/code/mohossameldeen/har-phase2-probe) |
-| How Team 4 was added to the dataset | [Kaggle: har-phase2-merge](https://www.kaggle.com/code/mohossameldeen/har-phase2-merge) and [har-phase2-merge2](https://www.kaggle.com/code/mohossameldeen/har-phase2-merge2) (they stop with an error on purpose if the data is already there) |
-| Training dataset | [Kaggle: har-balanced-cross-device](https://www.kaggle.com/datasets/mohamedhashadd/har-balanced-cross-device) |
-| Team recordings and frozen Phase 1 model (CC BY 4.0) | [Kaggle: har-phase2-staging](https://www.kaggle.com/datasets/mohossameldeen/har-phase2-staging) |
+| How Team 4 was added to the dataset | [Kaggle: har-phase2-merge](https://www.kaggle.com/code/mohossameldeen/har-phase2-merge) and [har-phase2-merge2](https://www.kaggle.com/code/mohossameldeen/har-phase2-merge2) (a record of how it was done; the team data has since moved, so they stop with an error) |
+| Training dataset (public people only) | [Kaggle: har-balanced-cross-device](https://www.kaggle.com/datasets/mohamedhashadd/har-balanced-cross-device) |
+| All team recordings and the frozen Phase 1 model (CC BY 4.0) | [Kaggle: har-phase2-staging](https://www.kaggle.com/datasets/mohossameldeen/har-phase2-staging) |
 | MotionSense | [Kaggle: motionsense-dataset](https://www.kaggle.com/datasets/malekzadeh/motionsense-dataset) |
 
 ## Phase 2 models and Kaggle
@@ -43,9 +43,9 @@ Sections 7 and 8 of the notebook run on Kaggle, so the data does not have to be 
 
 | Kaggle input to attach | What it is |
 |---|---|
-| [`mohamedhashadd/har-balanced-cross-device`](https://www.kaggle.com/datasets/mohamedhashadd/har-balanced-cross-device) (version 7) | Cross-device training sets and the windows of all team recordings |
+| [`mohamedhashadd/har-balanced-cross-device`](https://www.kaggle.com/datasets/mohamedhashadd/har-balanced-cross-device) (version 8) | Cross-device training sets, 76 people from public datasets |
 | [`malekzadeh/motionsense-dataset`](https://www.kaggle.com/datasets/malekzadeh/motionsense-dataset) | MotionSense |
-| [`mohossameldeen/har-phase2-staging`](https://www.kaggle.com/datasets/mohossameldeen/har-phase2-staging) | Frozen Phase 1 model, `har.py`, converted recordings |
+| [`mohossameldeen/har-phase2-staging`](https://www.kaggle.com/datasets/mohossameldeen/har-phase2-staging) | All team windows and original recordings, frozen Phase 1 model, `har.py` |
 
 The executed run is [`mohossameldeen/har-phase2-cross-device`](https://www.kaggle.com/code/mohossameldeen/har-phase2-cross-device) (about 10 minutes, no GPU). Turn internet on: it installs scikit-learn 1.10.0.
 
@@ -57,7 +57,7 @@ The executed run is [`mohossameldeen/har-phase2-cross-device`](https://www.kaggl
 | `phase2_adapted_all_team_svm` | the same + our four team members | 0.805 * |
 
 \* Measured with one person left out each time. The saved files include all four, so they cannot be tested on the team again.
-The notebook explains the doubtful and copied recordings in the team data. The same models are on [Hugging Face](https://huggingface.co/mohossameldeen/ml-motionsense-har).
+The notebook explains the doubtful and copied recordings in the team data. The same models are on [Hugging Face](https://huggingface.co/ml-motionsense/ml-motionsense-har).
 
 ## Steps
 1. **Setup:** `pip install -r requirements.txt`. Put MotionSense's `A_DeviceMotion_data` folder inside `MotionSense/`.
