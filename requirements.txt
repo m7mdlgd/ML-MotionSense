@@ -4,5 +4,6 @@ numpy>=1.26
 pandas>=2.1
 scipy>=1.11
 scikit-learn==1.10.0
+xgboost==3.5.0
 matplotlib>=3.8
 notebook

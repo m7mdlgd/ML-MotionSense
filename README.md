@@ -58,8 +58,10 @@ Each phone and activity has the same number of windows (11,340 in total), the sa
 
 Both columns use the same signal processing (`harmonise.py`). A person is never in both training and test.
 
-The files are `phase2_cross_device`, and two versions that also learned from our team: `phase2_adapted_all_team` and `phase2_adapted_all_team_svm`.
+The files are `phase2_cross_device`, and three versions that also learned from our team: `phase2_adapted_all_team` (Extra Trees), `phase2_adapted_all_team_svm` and `phase2_adapted_all_team_xgboost`.
 They are in `artifacts/` and on [Hugging Face](https://huggingface.co/ml-motionsense/ml-motionsense-har). All scores are in the next section.
+
+**All 36 models we compared** (six model types on six training sets, including one trained on 76 people) are on [Hugging Face](https://huggingface.co/ml-motionsense/ml-motionsense-har#all-36-models) with their scores. This repo keeps only the five main ones.
 
 ## Phase 2 models and Kaggle
 Sections 7 and 8 of the notebook run on Kaggle, so the data does not have to be downloaded.
@@ -78,8 +80,12 @@ The executed run is [`mohossameldeen/har-phase2-cross-device`](https://www.kaggl
 | `phase2_cross_device` | 49 people, 3 phones | 0.769 |
 | `phase2_adapted_all_team` | the same + our four team members | 0.789 * |
 | `phase2_adapted_all_team_svm` | the same + our four team members | 0.805 * |
+| `phase2_adapted_all_team_xgboost` | the same + our four team members | 0.821 * |
 
 \* Measured with one person left out each time. The saved files include all four, so they cannot be tested on the team again.
+
+The SVM is our chosen adapted model, because it scored highest on validation (public people only). XGBoost was added after the other models had been tested, with settings fixed in advance; its lead over the SVM on four people is too small to be proof.
+
 The notebook explains the doubtful and copied recordings in the team data. The same models are on [Hugging Face](https://huggingface.co/ml-motionsense/ml-motionsense-har).
 
 ## Steps

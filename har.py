@@ -20,6 +20,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.base import BaseEstimator, ClassifierMixin
 from threadpoolctl import threadpool_limits
 
 # Activity labels and display names.
@@ -135,6 +136,40 @@ def feature_fingerprint(name):
     except (OSError, TypeError):
         code = fn.__code__.co_code.hex()
     return hashlib.sha1(code.encode()).hexdigest()[:10]
+
+
+class XGBoost(ClassifierMixin, BaseEstimator):
+    """XGBoost that accepts activity names as labels and gives every activity equal weight (like class_weight="balanced")."""
+    def __init__(self, n_estimators=200, learning_rate=0.1, max_depth=6, random_state=0, n_jobs=1):
+        self.n_estimators, self.learning_rate, self.max_depth = n_estimators, learning_rate, max_depth
+        self.random_state, self.n_jobs = random_state, n_jobs
+
+    def fit(self, X, y):
+        from xgboost import XGBClassifier                  # only needed for this model
+        self.classes_, k = np.unique(np.asarray(y, dtype=str), return_inverse=True)
+        weight = len(k) / (len(self.classes_) * np.bincount(k))
+        self.model_ = XGBClassifier(n_estimators=self.n_estimators, learning_rate=self.learning_rate, max_depth=self.max_depth,
+                                    tree_method="hist", random_state=self.random_state, n_jobs=self.n_jobs).fit(X, k, sample_weight=weight[k])
+        return self
+
+    def __getstate__(self):                                # save trees in XGBoost's portable format: the default one
+        state = dict(self.__dict__)                        # does not open on Windows when it was saved on Linux
+        if "model_" in state:
+            state["model_"] = bytes(self.model_.get_booster().save_raw("ubj"))
+        return state
+
+    def __setstate__(self, state):
+        self.__dict__.update(state)
+        if isinstance(state.get("model_"), bytes):
+            from xgboost import XGBClassifier
+            self.model_ = XGBClassifier(n_jobs=self.n_jobs)
+            self.model_.load_model(bytearray(state["model_"]))
+
+    def predict_proba(self, X):
+        return self.model_.predict_proba(X)
+
+    def predict(self, X):
+        return self.classes_[self.predict_proba(X).argmax(1)]
 
 
 def save_model(path, pipeline, feature_set, notes=""):
