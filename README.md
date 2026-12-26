@@ -1,4 +1,4 @@
-# CIE 317 — HAR Starter Code
+# ML-Based Human Activity Recognition
 
 Six activities from **MotionSense**: `wlk` walking, `jog` jogging, `ups` upstairs, `dws` downstairs, `sit` sitting, `std` standing.
 
