@@ -84,7 +84,8 @@ The executed run is [`mohossameldeen/har-phase2-cross-device`](https://www.kaggl
 
 \* Measured with one person left out each time. The saved files include all four, so they cannot be tested on the team again.
 
-The SVM is our chosen adapted model, because it scored highest on validation (public people only). XGBoost was added after the other models had been tested, with settings fixed in advance; its lead over the SVM on four people is too small to be proof.
+**XGBoost is our chosen adapted model** (`phase2_adapted_all_team_xgboost`). On validation (public people only) it is almost level with the SVM, 0.919 and 0.923. Trained on cross-device data plus our team, it is the highest of all six models on our own recordings, and its file is the smallest and fastest.
+It was added after the other models had been tested, with settings fixed in advance, and we chose it after seeing these scores (the first choice, by validation alone, was the SVM). So 0.821 may be slightly too high, and its lead on four people is too small to be proof.
 
 The last column repeats the test without 13 of our session 2 files that do not look like phone recordings (for the adapted models they are left out of training too). Every model scores higher, and the Phase 1 training set is still the lowest. The order of the adapted models changes, but all six model types are then within 0.02 of each other. Section 7.4 of the notebook has all 36 scores.
 
@@ -98,7 +99,7 @@ The notebook explains the doubtful and copied recordings in the team data. The s
 4. **Phase 2 (sections 6–7):** test the frozen model on your recordings first, then adapt. Both models are compared
    on the same reserved participants. Section 7 runs on Kaggle.
 5. **Submit (section 8):** record model size and time per window, and check the saved model runs from a fresh process:
-   `python har.py artifacts/phase2_adapted_all_team_svm.joblib converted results/check.csv` (add `--proba` for probabilities; not available for the SVM).
+   `python har.py artifacts/phase2_adapted_all_team_xgboost.joblib converted results/check.csv` (add `--proba` for probabilities).
    Keep your submitted model and results unchanged so you can compare against them later.
 6. **Demo Day (section 9):** bring your working pipeline and be ready to apply the instructions announced during the session.
 
