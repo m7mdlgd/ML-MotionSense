@@ -74,17 +74,19 @@ Sections 7 and 8 of the notebook run on Kaggle, so the data does not have to be 
 
 The executed run is [`mohossameldeen/har-phase2-cross-device`](https://www.kaggle.com/code/mohossameldeen/har-phase2-cross-device) (about 10 minutes, no GPU). Turn internet on: it installs scikit-learn 1.10.0.
 
-| Model in `artifacts/` | Trained on | Macro-F1 on unseen team members |
-|---|---|---|
-| `phase1_model` | MotionSense | 0.679 |
-| `phase2_cross_device` | 49 people, 3 phones | 0.769 |
-| `phase2_adapted_all_team` | the same + our four team members | 0.789 * |
-| `phase2_adapted_all_team_svm` | the same + our four team members | 0.805 * |
-| `phase2_adapted_all_team_xgboost` | the same + our four team members | 0.821 * |
+| Model in `artifacts/` | Trained on | Macro-F1 on unseen team members | Without the 13 doubtful files |
+|---|---|---|---|
+| `phase1_model` | MotionSense | 0.679 | 0.701 |
+| `phase2_cross_device` | 49 people, 3 phones | 0.769 | 0.816 |
+| `phase2_adapted_all_team` | the same + our four team members | 0.789 * | 0.839 * |
+| `phase2_adapted_all_team_svm` | the same + our four team members | 0.805 * | 0.833 * |
+| `phase2_adapted_all_team_xgboost` | the same + our four team members | 0.821 * | 0.848 * |
 
 \* Measured with one person left out each time. The saved files include all four, so they cannot be tested on the team again.
 
 The SVM is our chosen adapted model, because it scored highest on validation (public people only). XGBoost was added after the other models had been tested, with settings fixed in advance; its lead over the SVM on four people is too small to be proof.
+
+The last column repeats the test without 13 of our session 2 files that do not look like phone recordings (for the adapted models they are left out of training too). Every model scores higher, and the Phase 1 training set is still the lowest. The order of the adapted models changes, but all six model types are then within 0.02 of each other. Section 7.4 of the notebook has all 36 scores.
 
 The notebook explains the doubtful and copied recordings in the team data. The same models are on [Hugging Face](https://huggingface.co/ml-motionsense/ml-motionsense-har).
 
